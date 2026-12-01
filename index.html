@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Green Energy | Live footstep and speed breaker power</title>
+<meta name="description" content="Live electricity generated from footsteps and moving vehicles, measured by an ESP32 and shown in real time.">
+<meta name="theme-color" content="#0f3d2b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+ <a class="brand" href="#home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#b7e35a" d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>Smart Green Energy</a>
+ <nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#footstep">Footstep</a><a href="#speedbreaker">Speed Breaker</a><a href="#dashboard">Dashboard</a><a href="#about">About</a></nav>
+ <div class="pill on" id="status"><span class="dot"></span><span id="statusTxt">Demo</span></div>
+</div></header>
+<main>
+
+<section class="page" id="p-home">
+ <div class="hero">
+  <div>
+   <h1>Power from every step and every vehicle</h1>
+   <p>Pressure tiles and a smart speed breaker turn movement into electricity. An ESP32 measures it, and this page shows it live.</p>
+   <div class="row"><a class="btn" href="#dashboard">Open live dashboard</a><a class="btn alt" href="#about">How it works</a></div>
+  </div>
+  <div class="meter"><small>Energy generated</small><div class="big" id="homeTotal">0.000 Wh</div>
+   <div class="mini"><div><b id="hSteps">0</b><small>steps</small></div><div><b id="hCars">0</b><small>vehicles</small></div><div><b id="co2">0</b><small>CO₂ avoided</small></div></div></div>
+ </div>
+ <div class="two">
+  <button class="tile" onclick="location.hash='footstep'"><div class="ic">👣</div><h3>Footstep energy</h3><span>Steps, voltage, energy and 5 streetlights</span></button>
+  <button class="tile" onclick="location.hash='speedbreaker'"><div class="ic">🚗</div><h3>Smart speed breaker</h3><span>Vehicles, voltage and energy</span></button>
+ </div>
+ <h2>How it works</h2>
+ <div class="steps">
+  <div class="card"><b>1. Pressure</b><p>A step or a vehicle presses the tile or speed breaker.</p></div>
+  <div class="card"><b>2. Generation</b><p>The mechanism drives a generator that produces voltage.</p></div>
+  <div class="card"><b>3. Measurement</b><p>The ESP32 reads voltage and current and counts each event.</p></div>
+  <div class="card"><b>4. Live display</b><p>Readings reach this site over Wi-Fi and update every second.</p></div>
+ </div>
+</section>
+
+<section class="page" id="p-footstep">
+ <div class="head"><div><h2>Footstep energy</h2><p class="sub">Pressure tiles on the walkway</p></div><span class="upd"></span></div>
+ <div class="grid">
+  <div class="stat"><small>Steps</small><div id="fSteps">0</div></div>
+  <div class="stat"><small>Voltage</small><div><span id="fV">0.00</span><i>V</i></div></div>
+  <div class="stat"><small>Current</small><div><span id="fA">0.0</span><i>mA</i></div></div>
+  <div class="stat"><small>Energy</small><div><span id="fE">0.000</span><i>Wh</i></div></div>
+ </div>
+ <div class="card"><b>Streetlights</b><p class="sub" id="lampTxt"></p><div class="lights" id="lamps"></div></div>
+ <div class="card"><b>Voltage over the last minute</b><canvas id="fC" aria-label="Footstep voltage chart"></canvas></div>
+ <div class="row"><button class="ghost" id="stepBtn">Simulate a step</button></div>
+</section>
+
+<section class="page" id="p-speedbreaker">
+ <div class="head"><div><h2>Smart speed breaker</h2><p class="sub">Generator under the road surface</p></div><span class="upd"></span></div>
+ <div class="grid">
+  <div class="stat"><small>Vehicles</small><div id="sCount">0</div></div>
+  <div class="stat"><small>Voltage</small><div><span id="sV">0.00</span><i>V</i></div></div>
+  <div class="stat"><small>Current</small><div><span id="sA">0.0</span><i>mA</i></div></div>
+  <div class="stat"><small>Energy</small><div><span id="sE">0.000</span><i>Wh</i></div></div>
+ </div>
+ <div class="card"><b>Voltage over the last minute</b><canvas id="sC" aria-label="Speed breaker voltage chart"></canvas></div>
+ <div class="row"><button class="ghost" id="carBtn">Simulate a vehicle</button></div>
+</section>
+
+<section class="page" id="p-dashboard">
+ <div class="head"><div><h2>Live dashboard</h2><p class="sub">Source: <span id="src">Demo data</span></p></div><span class="upd"></span></div>
+ <div class="grid">
+  <div class="stat"><small>Total energy</small><div><span id="dE">0.000</span><i>Wh</i></div></div>
+  <div class="stat"><small>Combined voltage</small><div><span id="dV">0.00</span><i>V</i></div></div>
+  <div class="stat"><small>Steps</small><div id="dSt">0</div></div>
+  <div class="stat"><small>Vehicles</small><div id="dVe">0</div></div>
+ </div>
+ <div class="cols">
+  <div class="card"><b>Footsteps vs vehicles</b><canvas id="dC" aria-label="Combined voltage chart"></canvas><p class="sub"><span class="key g"></span>Footsteps <span class="key b"></span>Vehicles</p></div>
+  <div class="card"><b>Energy share</b>
+   <div class="share"><div id="shF"></div><div id="shS"></div></div><p class="sub" id="shT"></p>
+   <b>Recent events</b><ul id="log" class="log"><li class="sub">Waiting for activity</li></ul>
+   <button class="ghost" id="csv">Download readings (CSV)</button></div>
+ </div>
+</section>
+
+<section class="page" id="p-about">
+ <h2>About the project</h2>
+ <div class="cols">
+  <div class="card"><b>Objective</b><p>Generate electricity from footsteps and moving vehicles and make the output visible in real time.</p>
+   <b>Components</b><ul><li>Footstep generator tiles</li><li>Smart speed breaker unit</li><li>ESP32 with Wi-Fi</li><li>Voltage and current sensing</li><li>Battery and 5 streetlights</li></ul></div>
+  <div class="card"><b>Data connection</b>
+   <p class="sub">Choose where this page reads its data.</p>
+   <div class="row"><button class="ghost" id="cloud">Cloud (Firebase)</button><button class="ghost" id="demo">Demo data</button></div>
+   <p class="sub">Or connect directly on the same Wi-Fi:</p>
+   <div class="row"><input id="ip" placeholder="http://192.168.1.50" aria-label="ESP32 address"><button class="ghost" id="conn">Connect</button></div></div>
+ </div>
+ <p class="note">Voltage (V), current (mA) and energy (Wh) are always shown separately. Demo readings are simulated and must not be presented as hardware measurements.</p>
+</section>
+</main>
+<footer><div class="bar"><span>Smart Green Energy Generation System</span><span>Built with an ESP32 and live cloud data</span></div></footer>
+<script src="script.js"></script>
+</body>
+</html>
